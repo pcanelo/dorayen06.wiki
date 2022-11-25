@@ -8,7 +8,7 @@ Tener creado un Dockerfile
 Configuración de nuestra aplicación para usar SQL Server.
 Tener docker-compose.yml, que orquestara la ejecución d los dos componentes haremos funcionar en contenedores.
 
-1. En wsl 2 Crear un directorio para la app ve al Home
+### 1. En wsl 2 Crear un directorio para la app ve al Home
 
 ``` 
 cd ~
@@ -17,11 +17,11 @@ Crea carpeta
 ```  
 mkdir app-dorayen06
 ```  
-2. Estando dentro del directorio creado, crearemos un contenedor basado en la imagen de dotnet sdk 6.0 y le diremos que la app que estamos creando esta en la carpeta que creamos en tarea1/paso2
+### 2. Estando dentro del directorio creado, crearemos un contenedor basado en la imagen de dotnet sdk 6.0 y le diremos que la app que estamos creando esta en la carpeta que creamos en tarea1/paso2
 ```  
 docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet new webapi
 ```  
-3. Para hacer nuestra imagen de web API, necesitamos crear una dentro de nuestro directorio de aplicaciones un Dockerfile con el siguiente contenido:
+### 3. Para hacer nuestra imagen de web API, necesitamos crear una dentro de nuestro directorio de aplicaciones un Dockerfile con el siguiente contenido:
 ```  
  FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
 WORKDIR /app
@@ -45,7 +45,7 @@ ENTRYPOINT ["dotnet", "app.dll"]
 El file anterior es encargado de decir a Docker sobre cómo queremos armar nuestra imagen
 Escribe en VSCode en un file con extensión .md que hace cada línea del código anterior 
 
-4. Crea un docker-compose.yml
+### 4. Crea un docker-compose.yml
 ```
 version: "3.4"
 
@@ -65,12 +65,31 @@ services:
           - "1433:1433"
 
         environment:
-            SA_PASSWORD: "D3b3serUn4Hu34S3gur4Z11"
+            SA_PASSWORD: "D3b3serUn4Hu34S3gur4Z11!"
             ACCEPT_EULA: "Y"
 ```
-5. Configurar el proyecto web API pa´que use SQL Server 
+### 5. Configurar el proyecto web API pa´que use SQL Server 
 Antes de inicializar el servidor SQL, tenemos que agregar una dependencia al [MS SQL Server package](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer/)  
 usa el siguiente código
 ```
 docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 7.0.0
 ```
+### 6. Agrega el Connection String al appsettings.json
+```
+{
+  "ConnectionStrings": {
+    "Default": "Server=db;Database=master;User=sa;Password=D3b3serUn4Hu34S3gur4Z11!;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+```
+### 7. Creamos el AppDbContext. Crea Context
+```  
+mkdir Context
+``` 
