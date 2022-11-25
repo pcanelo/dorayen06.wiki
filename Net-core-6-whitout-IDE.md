@@ -47,3 +47,30 @@ Escribe en VSCode en un file con extensión .md que hace cada línea del código
 
 4. Crea un docker-compose.yml
 ```
+version: "3.4"
+
+services:
+    api:
+        build:
+          context: .
+          dockerfile: Dockerfile
+        ports:
+          - "8080:80"
+        depends_on:
+          - db
+
+    db:
+        image: "mcr.microsoft.com/mssql/server:2022-latest"
+        ports:
+          - "1433:1433"
+
+        environment:
+            SA_PASSWORD: "D3b3serUn4Hu34S3gur4Z11"
+            ACCEPT_EULA: "Y"
+```
+5. Configurar el proyecto web API pa´que use SQL Server 
+Antes de inicializar el servidor SQL, tenemos que agregar una dependencia al [MS SQL Server package](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer/)  
+usa el siguiente código
+```
+docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 7.0.0
+```
