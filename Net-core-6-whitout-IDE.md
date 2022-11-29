@@ -93,3 +93,96 @@ docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet
 ```  
 mkdir Context
 ``` 
+Crear archivo AppDbContext.cs con el siguiente contenido
+```  
+ using Microsoft.EntityFrameworkCore;
+
+namespace app.Context
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+    }
+}
+``` 
+### 8.  Registrar AppDbContext en Program.cs
+
+ASP.NET Core incluye inyección de dependencias. Los servicios, como nuestro contexto de base de datos EF (Entity Framework), se registran con inyección de dependencia durante el inicio de la aplicación.
+
+Para registrar AppDbContext como un servicio, abra Program.cs y agregue el código resaltado a continuación a su archivo.
+``` 
+using app.Context;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddDbContext(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+``` 
+
+#### Escribiendo estas pocas líneas de código podemos agregar nuestra base de datos como un servicio dentro de la aplicación. El nombre de la cadena de conexión "Default" que creamos anteriormente se pasa al contexto llamando a un método en un objeto DbContextOptionsBuilder. Para todo el desarrollo local, se leerá del appsettings.json así que no hay que preocuparse de configurar eso.
+
+### 9. necesitamos agregar EntityFramework 
+```
+docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet add package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 7.0.0
+```
+Agregamamos swagger a program.cs
+```
+using app.Context;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddDbContext(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+app.UseSwagger();
+app.UseSwaggerUI();
+
+//app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+```
+
