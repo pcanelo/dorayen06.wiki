@@ -78,7 +78,7 @@ docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet
 ```
 {
   "ConnectionStrings": {
-    "Default": "Server=db;Database=master;User=sa;Password=D3b3serUn4Hu34S3gur4Z11!;"
+    "Default": "Server=db;Database=db;User=sa;Password=D3b3serUn4Hu34S3gur4Z11!;"
   },
   "Logging": {
     "LogLevel": {
