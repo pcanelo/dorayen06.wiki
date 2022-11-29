@@ -195,6 +195,12 @@ docker-compose build
 ```  
 docker-compose up
 ```  
+Para bajar el grupo de servicios usar 
+```  
+docker-compose down
+```
+
+
 ### 12. Probar en 
 
 ```  
