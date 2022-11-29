@@ -198,7 +198,7 @@ docker-compose up
 ### 12. Probar en 
 
 ```  
-[localhost 8080 / swagger](http://localhost:8080/swagger)
+http://localhost:8080/swagger
 ```  
 
 
