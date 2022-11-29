@@ -15,6 +15,13 @@ cd ~
 ``` 
 Crea carpeta
 ```  
+
+### 10. Finalmente construimos la aplicación 
+
+```  
+docker-compose build
+```  
+
 mkdir app-dorayen06
 ```  
 ### 2. Estando dentro del directorio creado, crearemos un contenedor basado en la imagen de dotnet sdk 6.0 y le diremos que la app que estamos creando esta en la carpeta que creamos en tarea1/paso2
