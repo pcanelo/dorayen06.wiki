@@ -17,17 +17,17 @@ Crea carpeta
 ```  
 mkdir app-dorayen06
 ```  
-### 2. Estando dentro del directorio creado, crearemos un contenedor basado en la imagen de dotnet sdk 6.0 y le diremos que la app que estamos creando esta en la carpeta que creamos en tarea1/paso2
+### 2. Estando dentro del directorio creado, crearemos un contenedor basado en la imagen de dotnet sdk 7.0 y le diremos que la app que estamos creando esta en la carpeta que creamos en tarea1/paso2
 ```  
-docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet new webapi
+docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:7.0 dotnet new webapi
 ```  
 ### 3. Para hacer nuestra imagen de web API, necesitamos crear una dentro de nuestro directorio de aplicaciones un Dockerfile con el siguiente contenido:
 ```  
- FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
 WORKDIR /app
 EXPOSE 80
 
-FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 WORKDIR /src
 COPY ["app.csproj", "./"]
 RUN dotnet restore "./app.csproj"
@@ -72,7 +72,7 @@ services:
 Antes de inicializar el servidor SQL, tenemos que agregar una dependencia al [MS SQL Server package](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore.SqlServer/)  
 usa el siguiente código
 ```
-docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 7.0.0
+docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:7.0 dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 7.0.0
 ```
 ### 6. Agrega el Connection String al appsettings.json
 ```
@@ -150,7 +150,7 @@ app.Run();
 
 ### 9. necesitamos agregar EntityFramework 
 ```
-docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:6.0 dotnet add package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 7.0.0
+docker run -v ${PWD}:/app --workdir /app mcr.microsoft.com/dotnet/sdk:7.0 dotnet add package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 7.0.0
 ```
 Agregamamos swagger a program.cs
 ```
