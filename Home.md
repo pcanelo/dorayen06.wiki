@@ -209,4 +209,8 @@ http://localhost:8080/swagger
 
 pkcanelo
 
+# muestra de codigo
+```
+mkdir holamundo
+```
 
